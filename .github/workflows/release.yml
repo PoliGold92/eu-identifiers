@@ -14,6 +14,8 @@ concurrency:
 jobs:
   release:
     name: Version PR or publish
+    # Off until the first release is prepared: set the repository variable RELEASE_ENABLED=true.
+    if: vars.RELEASE_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     # Publishing uses npm Trusted Publishing (OIDC): no NPM_TOKEN secret exists.
