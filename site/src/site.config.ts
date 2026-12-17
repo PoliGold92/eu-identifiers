@@ -4,13 +4,13 @@
  */
 export const site = {
   name: 'eu-identifiers',
-  packageName: 'eu-identifiers',
+  packageName: '@poligold/eu-identifiers',
   version: '0.1',
   tagline: 'Validate any EU VAT number. Offline.',
   description:
     'Check digits, formatting and clear error reasons for the VAT numbers of 27 member states and Northern Ireland, plus the Italian Partita IVA and EORI. No network, no dependencies, fully typed.',
   repo: 'https://github.com/PoliGold92/eu-identifiers',
-  npm: 'https://www.npmjs.com/package/eu-identifiers',
+  npm: 'https://www.npmjs.com/package/@poligold/eu-identifiers',
   badges: ['MIT', 'Zero dependencies', 'ESM + CJS', 'TypeScript'],
   stats: [
     { value: 28, label: 'countries', suffix: '' },
@@ -51,13 +51,13 @@ export const site = {
     },
   ],
   install: [
-    { label: 'npm', code: 'npm install eu-identifiers' },
-    { label: 'pnpm', code: 'pnpm add eu-identifiers' },
-    { label: 'yarn', code: 'yarn add eu-identifiers' },
-    { label: 'bun', code: 'bun add eu-identifiers' },
+    { label: 'npm', code: 'npm install @poligold/eu-identifiers' },
+    { label: 'pnpm', code: 'pnpm add @poligold/eu-identifiers' },
+    { label: 'yarn', code: 'yarn add @poligold/eu-identifiers' },
+    { label: 'bun', code: 'bun add @poligold/eu-identifiers' },
     {
       label: 'Browser',
-      code: `<script type="module">\n  import { validateVat } from 'https://esm.sh/eu-identifiers';\n\n  console.log(validateVat('IT12345670017').valid); // true\n</script>`,
+      code: `<script type="module">\n  import { validateVat } from 'https://esm.sh/@poligold/eu-identifiers';\n\n  console.log(validateVat('IT12345670017').valid); // true\n</script>`,
     },
   ],
   examples: [
@@ -66,7 +66,7 @@ export const site = {
       language: 'ts',
       file: 'vat.validator.ts',
       code: `import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
-import { validateVat } from 'eu-identifiers';
+import { validateVat } from '@poligold/eu-identifiers';
 
 export function vatValidator(country?: 'IT' | 'DE' | 'FR'): ValidatorFn {
   return (control: AbstractControl<string | null>): ValidationErrors | null => {
@@ -85,7 +85,7 @@ export function vatValidator(country?: 'IT' | 'DE' | 'FR'): ValidatorFn {
       language: 'tsx',
       file: 'VatField.tsx',
       code: `import { useMemo, useState } from 'react';
-import { validateVat } from 'eu-identifiers';
+import { validateVat } from '@poligold/eu-identifiers';
 
 export function VatField() {
   const [value, setValue] = useState('');
@@ -110,7 +110,7 @@ export function VatField() {
       file: 'VatField.vue',
       code: `<script setup lang="ts">
 import { computed, ref } from 'vue';
-import { validateVat } from 'eu-identifiers';
+import { validateVat } from '@poligold/eu-identifiers';
 
 const value = ref('');
 const result = computed(() => validateVat(value.value));
@@ -126,7 +126,7 @@ const result = computed(() => validateVat(value.value));
       label: 'Node.js',
       language: 'ts',
       file: 'server.ts',
-      code: `import { isValidVat, validateEori, validatePartitaIva } from 'eu-identifiers';
+      code: `import { isValidVat, validateEori, validatePartitaIva } from '@poligold/eu-identifiers';
 
 isValidVat('DE 136 695 976'); // true
 validatePartitaIva('IT 12345670017'); // { valid: true, progressive: '1234567', office: '001', ... }
@@ -137,7 +137,7 @@ validateEori('IT12345670017'); // { valid: true, country: 'IT', ... }`,
       language: 'ts',
       file: 'schema.ts',
       code: `import { z } from 'zod';
-import { isValidVat } from 'eu-identifiers';
+import { isValidVat } from '@poligold/eu-identifiers';
 
 export const Company = z.object({
   name: z.string().min(1),

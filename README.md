@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/eu-identifiers"><img alt="npm version" src="https://img.shields.io/npm/v/eu-identifiers?color=7c5cff&label=npm" /></a>
-  <a href="https://www.npmjs.com/package/eu-identifiers"><img alt="downloads" src="https://img.shields.io/npm/dm/eu-identifiers?color=22d3b6" /></a>
+  <a href="https://www.npmjs.com/package/@poligold/eu-identifiers"><img alt="npm version" src="https://img.shields.io/npm/v/@poligold/eu-identifiers?color=7c5cff&label=npm" /></a>
+  <a href="https://www.npmjs.com/package/@poligold/eu-identifiers"><img alt="downloads" src="https://img.shields.io/npm/dm/@poligold/eu-identifiers?color=22d3b6" /></a>
   <a href="https://github.com/PoliGold92/eu-identifiers/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/PoliGold92/eu-identifiers/actions/workflows/ci.yml/badge.svg" /></a>
   <a href="https://sonarcloud.io/project/overview?id=PoliGold92_eu-identifiers"><img alt="Quality gate" src="https://sonarcloud.io/api/project_badges/measure?project=PoliGold92_eu-identifiers&metric=alert_status" /></a>
   <a href="https://securityscorecards.dev/viewer/?uri=github.com/PoliGold92/eu-identifiers"><img alt="OpenSSF Scorecard" src="https://api.securityscorecards.dev/projects/github.com/PoliGold92/eu-identifiers/badge" /></a>
@@ -26,7 +26,7 @@
 **eu-identifiers** checks EU VAT numbers, Italian Partita IVA and EORI numbers **offline**: it verifies the real check digits for 27 member states and Northern Ireland, normalises and formats the number, and tells you _why_ a number is rejected. No network, no dependencies, fully typed, and it runs the same in Angular, React, Vue, Node.js and the browser.
 
 ```ts
-import { validateVat } from 'eu-identifiers';
+import { validateVat } from '@poligold/eu-identifiers';
 
 validateVat('IT 12345670017');
 // { valid: true, country: 'IT', number: '12345670017', vat: 'IT12345670017', formatted: 'IT 12345670017' }
@@ -50,15 +50,15 @@ validateVat('DE136695977');
 ## Install
 
 ```sh
-npm install eu-identifiers
-# or: pnpm add eu-identifiers · yarn add eu-identifiers · bun add eu-identifiers
+npm install @poligold/eu-identifiers
+# or: pnpm add @poligold/eu-identifiers · yarn add @poligold/eu-identifiers · bun add @poligold/eu-identifiers
 ```
 
 Requires Node.js 22 or newer, or any modern browser. No bundler? Use a CDN:
 
 ```html
 <script type="module">
-  import { validateVat } from 'https://esm.sh/eu-identifiers';
+  import { validateVat } from 'https://esm.sh/@poligold/eu-identifiers';
   console.log(validateVat('IT12345670017').valid); // true
 </script>
 ```
@@ -66,7 +66,12 @@ Requires Node.js 22 or newer, or any modern browser. No bundler? Use a CDN:
 ## Quick start
 
 ```ts
-import { isValidVat, validateEori, validatePartitaIva, validateVat } from 'eu-identifiers';
+import {
+  isValidVat,
+  validateEori,
+  validatePartitaIva,
+  validateVat,
+} from '@poligold/eu-identifiers';
 
 isValidVat('DE 136 695 976'); // true: spaces, dots, dashes and lower case are fine
 
@@ -88,7 +93,7 @@ validateEori('IT12345670017'); // { valid: true, country: 'IT', identifier: '123
 
 ```ts
 import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
-import { validateVat } from 'eu-identifiers';
+import { validateVat } from '@poligold/eu-identifiers';
 
 export function vatValidator(country?: 'IT' | 'DE' | 'FR'): ValidatorFn {
   return (control: AbstractControl<string | null>): ValidationErrors | null => {
@@ -110,7 +115,7 @@ export function vatValidator(country?: 'IT' | 'DE' | 'FR'): ValidatorFn {
 
 ```tsx
 import { useMemo, useState } from 'react';
-import { validateVat } from 'eu-identifiers';
+import { validateVat } from '@poligold/eu-identifiers';
 
 export function VatField() {
   const [value, setValue] = useState('');
@@ -139,7 +144,7 @@ export function VatField() {
 ```vue
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { validateVat } from 'eu-identifiers';
+import { validateVat } from '@poligold/eu-identifiers';
 
 const value = ref('');
 const result = computed(() => validateVat(value.value));
@@ -159,7 +164,7 @@ const result = computed(() => validateVat(value.value));
 
 ```ts
 import { z } from 'zod';
-import { isValidVat } from 'eu-identifiers';
+import { isValidVat } from '@poligold/eu-identifiers';
 
 export const Company = z.object({
   name: z.string().min(1),

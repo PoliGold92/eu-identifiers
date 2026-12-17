@@ -104,7 +104,7 @@ app.innerHTML = `
       <div class="reveal" id="install-mount"></div>
       <ol class="steps reveal">
         <li><strong>Install</strong> the package with your package manager.</li>
-        <li><strong>Import</strong> what you need: <code>import { validateVat } from 'eu-identifiers'</code>.</li>
+        <li><strong>Import</strong> what you need: <code>import { validateVat } from '@poligold/eu-identifiers'</code>.</li>
         <li><strong>Call it</strong> on user input, and use <code>result.reason</code> to pick the message to show.</li>
       </ol>
     </div>
