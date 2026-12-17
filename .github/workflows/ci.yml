@@ -37,6 +37,7 @@ jobs:
       - run: pnpm test:coverage
       - run: pnpm build
       - run: pnpm check:package
+      - run: pnpm site:build
       - name: Show published files
         run: pnpm pack --dry-run
       - name: Upload coverage

@@ -5,14 +5,14 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig(
-  { ignores: ['dist', 'coverage', 'reports', 'node_modules'] },
+  { ignores: ['dist', 'coverage', 'reports', 'node_modules', 'site/dist'] },
   js.configs.recommended,
   tseslint.configs.strictTypeChecked,
   tseslint.configs.stylisticTypeChecked,
   {
     languageOptions: {
       parserOptions: {
-        project: ['./tsconfig.json', './tsconfig.node.json'],
+        project: ['./tsconfig.json', './tsconfig.node.json', './site/tsconfig.json'],
         tsconfigRootDir: import.meta.dirname,
       },
     },
@@ -48,8 +48,14 @@ export default defineConfig(
     },
   },
   {
-    files: ['*.config.ts'],
+    files: ['*.config.ts', 'site/vite.config.ts'],
     languageOptions: { globals: globals.node },
+  },
+  {
+    // The documentation site runs in the browser and may use framework-free DOM code.
+    files: ['site/src/**/*.ts'],
+    languageOptions: { globals: globals.browser },
+    rules: { 'no-restricted-imports': 'off' },
   },
   {
     files: ['src/**/*.{test,spec}.ts'],
