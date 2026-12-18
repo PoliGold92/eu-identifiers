@@ -7,7 +7,7 @@
   <a href="https://www.npmjs.com/package/@poligold/eu-identifiers"><img alt="downloads" src="https://img.shields.io/npm/dm/@poligold/eu-identifiers?color=22d3b6" /></a>
   <a href="https://github.com/PoliGold92/eu-identifiers/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/PoliGold92/eu-identifiers/actions/workflows/ci.yml/badge.svg" /></a>
   <a href="https://sonarcloud.io/project/overview?id=PoliGold92_eu-identifiers"><img alt="Quality gate" src="https://sonarcloud.io/api/project_badges/measure?project=PoliGold92_eu-identifiers&metric=alert_status" /></a>
-  <a href="https://securityscorecards.dev/viewer/?uri=github.com/PoliGold92/eu-identifiers"><img alt="OpenSSF Scorecard" src="https://api.securityscorecards.dev/projects/github.com/PoliGold92/eu-identifiers/badge" /></a>
+  <a href="https://securityscorecards.dev/viewer/?uri=github.com/PoliGold92/eu-identifiers"><img alt="OpenSSF Scorecard" src="https://api.scorecard.dev/projects/github.com/PoliGold92/eu-identifiers/badge" /></a>
   <img alt="types included" src="https://img.shields.io/badge/types-included-3178c6" />
   <img alt="zero dependencies" src="https://img.shields.io/badge/dependencies-0-success" />
   <a href="./LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue" /></a>
